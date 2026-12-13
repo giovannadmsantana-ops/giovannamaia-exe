@@ -134,6 +134,21 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .soundtrack-track.is-playing{background:#d7fff0;border-radius:9px}
 .soundtrack-track.is-playing .soundtrack-play{background:#1a9c9b;color:white;border-color:#1a9c9b}
 @media(max-width:700px){.soundtrack-discover{align-items:flex-start;flex-direction:column}.soundtrack-discover button{width:100%}.soundtrack-archive{grid-template-columns:1fr}.soundtrack-archive .soundtrack-track{padding:15px 5px}.soundtrack-archive .soundtrack-track b{font-size:16px}}
+
+/* Favorites archive refresh */
+#watch .watch-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#watch .watch-card{padding:12px;background:linear-gradient(145deg,#ffffffed,#d9f7f2d9);transition:transform .22s,box-shadow .22s}
+#watch .watch-card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 20px 38px #087ca52a}
+#watch .poster{height:142px;font-size:clamp(22px,3vw,34px);letter-spacing:-1.5px}
+#watch .poster.dexter{background:radial-gradient(circle at 50% 20%,#b9f7ee,#36a8b7 48%,#155b83);color:#f5ffff;text-shadow:0 2px 15px #08718a88}
+#watch .watch-card h3{margin:11px 3px 6px}
+#watch .watch-card p{padding:0 3px 7px}
+#watch .creator-mark{height:142px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 35% 25%,#fff,#a7e8e3 45%,#79c7eb);font:700 76px 'Space Grotesk';color:#1686a0;text-shadow:3px 4px #fff;box-shadow:inset 0 1px 8px #fff}
+#watch .channel-card{grid-column:span 1;background:linear-gradient(145deg,#fff,#d8eaff)}
+#watch .channel-card .creator-mark{background:radial-gradient(circle at 40% 30%,#fff,#b8d9fa 50%,#b6c8f4);color:#6c83c7}
+#watch .channel-card p strong{color:#0c536a}
+@media(max-width:700px){#watch .watch-grid{grid-template-columns:1fr 1fr}#watch .poster,#watch .creator-mark{height:112px}#watch .watch-card{padding:9px}#watch .watch-card h3{font-size:14px}#watch .watch-card p{font-size:9px}}
+@media(max-width:390px){#watch .watch-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -214,12 +229,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   <button class="soundtrack-track" type="button" data-track="05oETzWbd4SI33qK2gbJfR" data-title="Rhiannon" data-artist="Fleetwood Mac"><span><small>FLEETWOOD MAC</small><b>Rhiannon</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
   <button class="soundtrack-track" type="button" data-track="2hY9mOKGblxfNFl2GOQKj4" data-title="Love Me" data-artist="JMSN"><span><small>JMSN</small><b>Love Me</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
   <button class="soundtrack-track" type="button" data-track="04WxFTgT3bEvX1WOYzT5Ky" data-title="Cowboys Don’t Cry" data-artist="Oliver Tree"><span><small>OLIVER TREE</small><b>Cowboys Don’t Cry</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
+  <button class="soundtrack-track" type="button" data-track="3Mcxi78U3lCjt8DMKa6YY4" data-title="Santé" data-artist="Stromae"><span><small>STROMAE</small><b>Santé</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
  </div>
 </section>
-<section class="extra-section" id="watch"><div class="section-head"><div><small>MEDIA PLAYER / CULTURE LOG</small><h2>O QUE EU <em>ASSISTO</em><sup>▣</sup></h2></div><p>Filmes, séries, animes e universos<br>que continuam na cabeça.</p></div><div class="watch-grid" id="watchList">
-<article class="watch-card"><div class="poster dexter">DEXTER</div><div class="tag">SÉRIE</div><h3>Dexter</h3><p>Uma das séries que fazem parte do meu repertório de cultura pop.</p></article>
-<article class="watch-card"><div class="poster">DEATH NOTE</div><div class="tag">ANIME</div><h3>Death Note</h3><p>Registrado entre os universos que gosto de assistir.</p></article>
-<article class="watch-card"><div class="poster">ANIME / FILM</div><div class="tag">CATEGORIAS</div><h3>Anime, animações & cinema</h3><p>Histórias em diferentes formatos, sem uma watchlist inventada.</p></article>
+<section class="extra-section" id="watch"><div class="section-head"><div><small>FAVORITES.EXE / COISAS QUE ME PRENDEM A ATENÇÃO</small><h2>O QUE EU <em>GOSTO</em><sup>♡</sup></h2></div><p>Séries, histórias, criadores e outros<br>universos que fazem parte do meu repertório.</p></div>
+<div class="watch-grid" id="watchList">
+<article class="watch-card"><div class="poster dexter">DEXTER ✳</div><div class="tag">SÉRIE · FAVORITA</div><h3>Dexter</h3><p>Um universo que sempre rende teorias, personagens interessantes e vontade de rever episódios.</p></article>
+<article class="watch-card"><div class="poster">DEATH NOTE</div><div class="tag">ANIME</div><h3>Death Note</h3><p>Jogos mentais, tensão psicológica e personagens que dão pano pra manga.</p></article>
+<article class="watch-card"><div class="poster">ANIME ✦ FILMES</div><div class="tag">TELA / CINEMA</div><h3>Anime, animações & cinema</h3><p>Gosto de histórias bem construídas, mundos próprios e narrativas que ficam na cabeça.</p></article>
+<article class="watch-card creator-card"><div class="creator-mark">F.</div><div class="tag">YOUTUBE</div><h3>Felca</h3><p>Um dos criadores que acompanho.</p></article>
+<article class="watch-card creator-card"><div class="creator-mark">A.</div><div class="tag">YOUTUBE / STREAMS</div><h3>Alanzoka</h3><p>Um dos criadores que acompanho.</p></article>
+<article class="watch-card channel-card"><div class="creator-mark">▶</div><div class="tag">MEU CANAL · ARQUIVO</div><h3>Já tive um canal no YouTube</h3><p>Eu criava conteúdo de jogos, principalmente terror indie. Cheguei a aproximadamente <strong>1.500 inscritos em cerca de 4 meses</strong> — cresceu muito rápido! O canal está desativado por enquanto, mas talvez eu volte algum dia.</p></article>
 </div></section>
 <section class="extra-section" id="personality"><div class="section-head"><div><small>PERSONALITY PATCH / README.txt</small><h2>AVISO: <em>PIADAS</em><sup>☻</sup></h2></div><p>Pequeno manual de convivência<br>com meu senso de humor.</p></div><div class="skill-grid"><article class="skill-card"><span>USER MANUAL · G.M.</span><b>Não me peça uma piada.</b><p>Falam que minhas piadas são ruins. E tem um detalhe importante: elas não vêm prontas. Se eu tiver uma, você vai saber — provavelmente tarde demais.</p></article></div></section>
 <section class="extra-section" id="dexter"><div class="dexter-zone"><div class="dexter-inner"><div><div class="micro">SPECIAL FILE / MIAMI METRO ARCHIVE</div><h2>DEXTER<span style="color:#ff566b">.</span><br><em>EXE</em></h2><p>Um arquivo especial para uma das minhas séries favoritas. Miami à noite, personagens moralmente complicados, humor sombrio e teorias que merecem ficar registradas. Este módulo tem sua própria estética — vermelho, preto, ruído e arquivos confidenciais — sem contaminar o resto do meu universo aqua.</p><div class="dexter-meta"><span>MIAMI / FL</span><span>CHARACTER FILES</span><span>THEORIES</span><span>FAVORITE SHOW</span></div></div><div class="dexter-stamp">TONIGHT<br>IS THE NIGHT<br>✳</div></div></div></section>
