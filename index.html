@@ -120,6 +120,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .soundtrack-archive .soundtrack-track:nth-last-child(-n+2){border-bottom:0}
 .soundtrack-archive .soundtrack-track h3{font-size:17px}
 @media(max-width:700px){.soundtrack-archive{grid-template-columns:1fr;padding:8px 14px}.soundtrack-archive .soundtrack-track:nth-last-child(2){border-bottom:1px solid #cce8e5}.soundtrack-archive .soundtrack-track h3{font-size:17px}}
+
+/* Click-to-play music discovery */
+.soundtrack-discover{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px;padding:14px 17px;border:1px solid #ffffffd9;border-radius:13px;background:linear-gradient(110deg,#ffffffb8,#d9fff1b8)}
+.soundtrack-discover p{margin:5px 0 0;color:#628d94;font-size:10px}
+.soundtrack-discover button{border:1px solid #8bd4ce;border-radius:999px;padding:10px 14px;background:linear-gradient(135deg,#fff,#baf2e8);color:#167c8c;font:9px 'DM Mono';letter-spacing:.5px;cursor:pointer;box-shadow:0 5px 13px #148a8b18}
+.soundtrack-archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.soundtrack-archive .soundtrack-track{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #cce8e5;background:transparent;color:#0b5267;cursor:pointer;font:inherit;transition:background .2s,transform .2s;padding:14px 7px}
+.soundtrack-archive .soundtrack-track:hover,.soundtrack-archive .soundtrack-track:focus-visible{background:#dffff2a8;transform:translateX(3px);outline:0}
+.soundtrack-archive .soundtrack-track small{display:block;font:8px 'DM Mono';letter-spacing:.7px;color:#1686a0;margin-bottom:5px}
+.soundtrack-archive .soundtrack-track b{font:700 17px 'Space Grotesk'}
+.soundtrack-play{white-space:nowrap;color:#318d91;font:8px 'DM Mono';border:1px solid #c5e9e4;border-radius:20px;padding:7px 9px;background:#ffffffa8}
+.soundtrack-track.is-playing{background:#d7fff0;border-radius:9px}
+.soundtrack-track.is-playing .soundtrack-play{background:#1a9c9b;color:white;border-color:#1a9c9b}
+@media(max-width:700px){.soundtrack-discover{align-items:flex-start;flex-direction:column}.soundtrack-discover button{width:100%}.soundtrack-archive{grid-template-columns:1fr}.soundtrack-archive .soundtrack-track{padding:15px 5px}.soundtrack-archive .soundtrack-track b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -194,11 +208,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
    <div class="soundtrack-player-foot"><span>APERTE PLAY PARA OUVIR AQUI</span><span>♫ G.EXE</span></div>
   </article>
  </div>
- <div class="soundtrack-archive" aria-label="Outras músicas da minha seleção">
-  <div class="soundtrack-track"><div><span class="soundtrack-track-kicker">GEESE</span><h3>Au Pays du Cocaine</h3></div><span class="soundtrack-track-kicker">INDIE ROCK</span></div>
-  <div class="soundtrack-track"><div><span class="soundtrack-track-kicker">FLEETWOOD MAC</span><h3>Rhiannon</h3></div><span class="soundtrack-track-kicker">CLASSIC ROCK</span></div>
-  <div class="soundtrack-track"><div><span class="soundtrack-track-kicker">JMSN</span><h3>Love Me</h3></div><span class="soundtrack-track-kicker">R&B / ALTERNATIVE</span></div>
-  <div class="soundtrack-track"><div><span class="soundtrack-track-kicker">OLIVER TREE</span><h3>Cowboys Don’t Cry</h3></div><span class="soundtrack-track-kicker">ALTERNATIVE</span></div>
+ <div class="soundtrack-discover"><div><span class="soundtrack-track-kicker">YOUR NEXT OBSESSION?</span><p id="soundtrackHint">Escolha uma faixa ou deixe o acaso decidir.</p></div><button type="button" id="soundtrackRandom">✳ SURPREENDA-ME</button></div>
+ <div class="soundtrack-archive" aria-label="Escolha uma música para ouvir">
+  <button class="soundtrack-track" type="button" data-track="1g9GiiPPaL7KcDHlDzu7lT" data-title="Au Pays du Cocaine" data-artist="Geese"><span><small>GEESE</small><b>Au Pays du Cocaine</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
+  <button class="soundtrack-track" type="button" data-track="05oETzWbd4SI33qK2gbJfR" data-title="Rhiannon" data-artist="Fleetwood Mac"><span><small>FLEETWOOD MAC</small><b>Rhiannon</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
+  <button class="soundtrack-track" type="button" data-track="2hY9mOKGblxfNFl2GOQKj4" data-title="Love Me" data-artist="JMSN"><span><small>JMSN</small><b>Love Me</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
+  <button class="soundtrack-track" type="button" data-track="04WxFTgT3bEvX1WOYzT5Ky" data-title="Cowboys Don’t Cry" data-artist="Oliver Tree"><span><small>OLIVER TREE</small><b>Cowboys Don’t Cry</b></span><span class="soundtrack-play">▶ OUVIR</span></button>
  </div>
 </section>
 <section class="extra-section" id="watch"><div class="section-head"><div><small>MEDIA PLAYER / CULTURE LOG</small><h2>O QUE EU <em>ASSISTO</em><sup>▣</sup></h2></div><p>Filmes, séries, animes e universos<br>que continuam na cabeça.</p></div><div class="watch-grid" id="watchList">
@@ -273,6 +288,31 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=$('#guestName')
 
 loadManagedContent();
 renderNotes();
+})();
+</script>
+
+<script>
+(()=>{
+ const archive=document.querySelector('.soundtrack-archive');
+ const frame=document.querySelector('.soundtrack-player iframe');
+ const title=document.querySelector('.soundtrack-track h3');
+ const artist=document.querySelector('.soundtrack-track-kicker');
+ const hint=document.getElementById('soundtrackHint');
+ const random=document.getElementById('soundtrackRandom');
+ if(!archive||!frame)return;
+ const tracks=[...archive.querySelectorAll('[data-track]')];
+ function playTrack(button){
+  const id=button.dataset.track;
+  frame.src='https://open.spotify.com/embed/track/'+id+'?utm_source=generator&theme=0';
+  const heading=document.querySelector('.soundtrack-player .soundtrack-track h3');
+  const kicker=document.querySelector('.soundtrack-player .soundtrack-track-kicker');
+  if(heading)heading.textContent=button.dataset.title;
+  if(kicker)kicker.textContent=button.dataset.artist.toUpperCase();
+  tracks.forEach(t=>{t.classList.toggle('is-playing',t===button);const label=t.querySelector('.soundtrack-play');if(label)label.textContent=t===button?'● TOCANDO':'▶ OUVIR'});
+  if(hint)hint.textContent='Na fila: '+button.dataset.title+' — '+button.dataset.artist+'. Aperte play no player acima.';
+ }
+ archive.addEventListener('click',event=>{const button=event.target.closest('[data-track]');if(button)playTrack(button)});
+ if(random)random.addEventListener('click',()=>{const choices=tracks.filter(t=>!t.classList.contains('is-playing'));const pool=choices.length?choices:tracks;playTrack(pool[Math.floor(Math.random()*pool.length)])});
 })();
 </script>
 </body>
