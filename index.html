@@ -149,9 +149,24 @@ function closeWindow(id){const el=windows.querySelector('[data-window="'+id+'"]'
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.open;openWindow(id);document.querySelectorAll('.file-link').forEach(x=>x.classList.toggle('active',x.dataset.open===id));}));
 windows.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)closeWindow(b.dataset.close);});
 const form=$('#guestForm'),list=$('#guestList');
+
+async function loadManagedContent(){
+ try{
+  const r=await fetch('/api/content',{cache:'no-store'});if(!r.ok)return;const c=await r.json();
+  const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
+  const edu=$('#educationList');if(edu&&Array.isArray(c.education)){edu.replaceChildren();if(!c.education.length){const a=make('article','timeline-item');a.innerHTML='<time>YOUR STORY</time><div><h3>Formação em construção</h3><p>Este arquivo está esperando os detalhes do seu percurso acadêmico.</p></div>';edu.append(a)}else c.education.forEach(x=>{const a=make('article','timeline-item'),t=make('time'),d=make('div'),title=make('h3'),p=make('p');t.textContent=x.period||'LEARNING';title.textContent=x.title||'';p.textContent=[x.institution,x.description].filter(Boolean).join(' · ');d.append(title,p);a.append(t,d);edu.append(a)})}
+  const skills=$('#skillsList');if(skills&&Array.isArray(c.skills)){skills.replaceChildren();c.skills.forEach(x=>{const a=make('article','skill-card'),cat=make('span'),name=make('b'),p=make('p');cat.textContent=x.category||'SKILL';name.textContent=x.name||'';p.textContent=x.description||'';a.append(cat,name,p);skills.append(a)})}
+  const social=$('#socialList');if(social&&Array.isArray(c.social)){social.replaceChildren();c.social.forEach(x=>{const a=make('a','social-card'),ico=make('span','social-icon'),body=make('span'),b=make('b'),sm=make('small');a.href=x.url||'#';a.target='_blank';a.rel='noopener';ico.textContent=x.icon||'✳';b.textContent=x.platform||'Social';sm.textContent=(x.handle||'')+' ↗';body.append(b,sm);a.append(ico,body);social.append(a)})}
+  const watch=$('#watchList');if(watch&&Array.isArray(c.watchlist)){watch.replaceChildren();c.watchlist.forEach(x=>{const a=make('article','watch-card'),poster=make('div','poster'),tag=make('div','tag'),title=make('h3'),p=make('p');if((x.title||'').toLowerCase().includes('dexter'))poster.classList.add('dexter');if(x.image){poster.style.backgroundImage='url('+JSON.stringify(x.image)+')';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center';poster.textContent=''}else poster.textContent=(x.title||'WATCH').toUpperCase();tag.textContent=[x.type,x.status].filter(Boolean).join(' / ');title.textContent=x.title||'';p.textContent=x.note||'';a.append(poster,tag,title,p);watch.append(a)})}
+  if(c.dexter){const dz=document.querySelector('.dexter-zone p');if(dz)dz.textContent=c.dexter.intro||dz.textContent;const tags=document.querySelector('.dexter-meta');if(tags&&Array.isArray(c.dexter.tags)){tags.replaceChildren();c.dexter.tags.forEach(x=>{const s=make('span');s.textContent=x;tags.append(s)})}}
+  if(c.profile&&c.profile.bio){const lead=document.querySelector('.hero .lead');if(lead)lead.innerHTML='Eu sou <strong>Giovanna Maia</strong> — '+String(c.profile.bio).replace(/[&<>]/g,'');}
+ }catch(e){console.info('Conteúdo editável indisponível; usando versão local.',e)}
+}
+
 $('#guestToggle').addEventListener('click',()=>{form.hidden=!form.hidden;$('#guestToggle').innerHTML=form.hidden?'deixar um recadinho <span>↗</span>':'fechar mural <span>×</span>';if(!form.hidden)$('#guestName').focus();});
 function renderNotes(){list.replaceChildren();let notes=[];try{notes=JSON.parse(localStorage.getItem('giovanna-guestbook')||'[]')}catch(e){}notes.slice(0,3).forEach(n=>{const entry=document.createElement('div');entry.className='guest-entry';const name=document.createElement('b');name.textContent=n.name;const msg=document.createElement('span');msg.textContent=n.msg;entry.append(name,msg);list.append(entry);});}
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('#guestName').value.trim(),msg=$('#guestMsg').value.trim();if(!name||!msg)return;let notes=[];try{notes=JSON.parse(localStorage.getItem('giovanna-guestbook')||'[]')}catch(err){}notes.unshift({name,msg});try{localStorage.setItem('giovanna-guestbook',JSON.stringify(notes.slice(0,20)));}catch(err){}form.reset();renderNotes();form.hidden=true;$('#guestToggle').innerHTML='deixar um recadinho <span>↗</span>';});
+loadManagedContent();
 renderNotes();
 })();
 </script>
