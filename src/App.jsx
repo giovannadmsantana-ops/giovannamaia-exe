@@ -6,7 +6,7 @@ const songs=[
 {title:'Headlock',artist:'Imogen Heap',id:'63Pi2NAx5yCgeLhCTOrEou'},
 {title:'Teardrop',artist:'Massive Attack',id:'67Hna13dNDkZvBpTXRIaOJ'},
 {title:'Balance ton quoi',artist:'Angèle',id:'47Sd8FZwfCITt0Y0Omwd6Z'},
-{title:'Moonlight',artist:'MoroMaro',id:null},
+{title:'Moonlight',artist:'MoroMaro',id:'3wMyxsZByy8BDYSwv6ZvF0'},
 {title:'Hit Me With Your Best Shot',artist:'Pat Benatar',id:'0vOkmmJEtjuFZDzrQSFzEE'}
 ];
 export default function App(){const[opened,setOpened]=useState(['about']),[fact,setFact]=useState(0),[playing,setPlaying]=useState(false),[selectedSong,setSelectedSong]=useState(0),[menu,setMenu]=useState(false),[now,setNow]=useState(new Date()),[guest,setGuest]=useState(false),[name,setName]=useState(''),[msg,setMsg]=useState(''),[notes,setNotes]=useState([{name:'internet friend',msg:'oi! que bom te encontrar por aqui ✿'}]);useEffect(()=>{let t=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(t)},[]);const open=id=>setOpened(p=>p.includes(id)?p:[...p,id]);const close=id=>setOpened(p=>p.filter(x=>x!==id));const submit=e=>{e.preventDefault();if(name.trim()&&msg.trim()){setNotes(p=>[{name:name.trim(),msg:msg.trim()},...p]);setName('');setMsg('')}};return <div className="shell"><div className="grain"/><header><a className="brand" href="#top"><b>g✳</b> giovanna<span>.exe</span></a><div className="status"><i/> ONLINE　·　{now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}　·　CURITIBA, BR</div><button className="menubtn" onClick={()=>setMenu(!menu)}><Menu/></button><nav className={menu?'nav show':'nav'}><a href="#top">início</a><a href="#desktop">explorar</a><a href="#guest">deixe um oi ↗</a></nav></header>
