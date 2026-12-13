@@ -65,6 +65,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(max-width:700px){.social-grid,.skill-grid,.watch-grid{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:1fr;gap:6px}.dexter-inner{grid-template-columns:1fr}.dexter-stamp{width:130px;height:130px;font-size:12px}.dexter-zone{padding:22px}}
 @media(max-width:430px){.social-grid,.skill-grid,.watch-grid{grid-template-columns:1fr}.poster{height:180px}}
 
+
+/* ARCADE.EXE — tiny browser game */
+.arcade-section{position:relative}
+.arcade-window{overflow:hidden;border:1px solid #ffffffc9;border-radius:20px;background:linear-gradient(145deg,#dffbf7,#c8eafa 55%,#e8f5d8);box-shadow:0 20px 60px #3b9a9a1c;color:#14546a}
+.arcade-top{height:43px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffffa8;border-bottom:1px solid #ffffff}
+.arcade-top>span:first-child{display:flex;gap:5px}.arcade-top i{width:8px;height:8px;border-radius:50%;background:#ff9d9d}.arcade-top i:nth-child(2){background:#ffd46e}.arcade-top i:nth-child(3){background:#7bd9b2}
+.arcade-top b{font:9px 'DM Mono';letter-spacing:1.5px}.arcade-live{font:8px 'DM Mono';color:#329b83}
+.arcade-content{padding:24px;display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.2fr);gap:22px;align-items:center}
+.arcade-kicker{font:9px 'DM Mono';letter-spacing:2px;color:#319aa3}.arcade-intro h3{font-size:clamp(28px,4vw,43px);line-height:.92;letter-spacing:-2px;margin:12px 0;color:#13556b}.arcade-intro h3 em{font-family:Georgia,serif;color:#269eaa;font-weight:400}.arcade-intro p{font-size:12px;line-height:1.7;color:#54838d;max-width:290px}
+.arcade-stats{display:flex;gap:9px;margin:18px 0}.arcade-stats div{flex:1;min-width:0;padding:10px;background:#ffffffa8;border:1px solid white;border-radius:10px}.arcade-stats small{display:block;font:8px 'DM Mono';color:#62949a;letter-spacing:1px}.arcade-stats strong{display:block;font:22px 'DM Mono';color:#14617a;margin-top:3px}
+.arcade-start{background:linear-gradient(135deg,#167f9b,#45bcb1);border:0;border-radius:9px;color:white;padding:12px 15px;font:10px 'DM Mono';letter-spacing:1px;cursor:pointer;box-shadow:0 5px 0 #11657b;transition:transform .15s,box-shadow .15s}.arcade-start:active{transform:translateY(4px);box-shadow:0 1px 0 #11657b}
+.arcade-message{display:block;min-height:25px;margin-top:12px;font:8px 'DM Mono';line-height:1.6;color:#43858c}
+.arcade-stage{position:relative;min-height:285px;overflow:hidden;border:2px solid #ffffff;border-radius:14px;background:radial-gradient(ellipse at 50% 15%,#ffffff 0%,#c8f1ed 40%,#8fd4dc 100%);box-shadow:inset 0 0 40px #ffffff90;touch-action:manipulation}
+.arcade-stage:before,.arcade-stage:after{content:"";position:absolute;border:1px solid #ffffff70;border-radius:50%;width:240px;height:240px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}.arcade-stage:after{width:175px;height:175px}
+.arcade-sky{position:absolute;top:15px;left:18px;color:#ffffffb5;font-size:13px;letter-spacing:9px;pointer-events:none}
+.arcade-target{position:absolute;z-index:2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff8bd,#ffd56f);border:2px solid white;color:#e6a62e;font-size:27px;cursor:pointer;box-shadow:0 5px 18px #bd9b4b55,0 0 25px #fff7b5;animation:starPulse 1s ease-in-out infinite alternate;user-select:none;-webkit-tap-highlight-color:transparent}
+.arcade-target[hidden]{display:none}.arcade-stage-note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:10px 'DM Mono';line-height:2;letter-spacing:2px;color:#ffffffc9;pointer-events:none;text-shadow:0 1px 5px #479eaa}
+.arcade-corner{position:absolute;bottom:12px;right:14px;font:8px 'DM Mono';color:#ffffffb5;pointer-events:none}
+.arcade-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 15px;background:#ffffff70;border-top:1px solid #ffffff;font:8px 'DM Mono';letter-spacing:.7px;color:#60959b}
+@keyframes starPulse{from{transform:scale(.92) rotate(-8deg)}to{transform:scale(1.08) rotate(8deg)}}
+@media(max-width:700px){.arcade-content{grid-template-columns:1fr;padding:18px}.arcade-intro p{max-width:100%}.arcade-stage{min-height:260px}.arcade-bottom{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.arcade-target{animation:none}}
+
 </style>
 </head>
 <body>
@@ -72,7 +95,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <div class="wrap">
 <header class="topbar" id="top">
 <a class="brand" href="#top"><span class="brand-mark">g✳</span>giovanna<span>.exe</span></a>
-<div class="top-right"><div class="live"><i></i>ONLINE · <span id="clock">--:--</span></div><button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button><nav class="nav" id="nav"><a href="#top">início</a><a href="#moodboard">moodboard</a><a href="#desktop">explorar</a><a href="#formation">formação</a><a href="#skills">toolbox</a><a href="#social">social</a><a href="#watch">watchlist</a><a href="#guest">guestbook ↗</a><a class="admin-shortcut" href="/admin/">admin ↗</a></nav></div>
+<div class="top-right"><div class="live"><i></i>ONLINE · <span id="clock">--:--</span></div><button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button><nav class="nav" id="nav"><a href="#top">início</a><a href="#moodboard">moodboard</a><a href="#desktop">explorar</a><a href="#formation">formação</a><a href="#skills">toolbox</a><a href="#social">social</a><a href="#watch">watchlist</a><a href="#arcade">arcade ✳</a><a href="#guest">guestbook ↗</a><a class="admin-shortcut" href="/admin/">admin ↗</a></nav></div>
 </header>
 <main>
 <section class="hero">
@@ -102,6 +125,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 </section>
 <section class="section" id="interests"><div class="section-head"><div><small>MINHAS ABAS MENTAIS</small><h2>COISAS QUE <em>AMO</em><sup>✿</sup></h2></div><p>Uma lista nada definitiva<br>de assuntos favoritos.</p></div><div class="chips"><div class="chip">✿　arte & curadoria <span>✳</span></div><div class="chip">✧　cultura pop <span>✳</span></div><div class="chip">⌘　tecnologia criativa <span>✳</span></div><div class="chip">▧　fotografia <span>✳</span></div><div class="chip">☆　anime <span>✳</span></div><div class="chip">♫　indie / alternative <span>✳</span></div><div class="chip">▣　jogos & histórias <span>✳</span></div></div></section>
 
+<section class="extra-section arcade-section" id="arcade">
+<div class="section-head"><div><small>INSERT COIN / JUST FOR FUN</small><h2>ARCADE<em>.EXE</em><sup>✳</sup></h2></div><p>Um joguinho sem propósito.<br>Exatamente como deveria ser.</p></div>
+<div class="arcade-window">
+ <div class="arcade-top"><span><i></i><i></i><i></i></span><b>STAR CATCHER 2000</b><span class="arcade-live">● PLAYER 01</span></div>
+ <div class="arcade-content">
+  <div class="arcade-intro"><span class="arcade-kicker">MINI GAME Nº 001</span><h3>PEGUE AS<br><em>ESTRELINHAS!</em></h3><p>Você tem 20 segundos para capturar o máximo de estrelas. Só clicar nelas. Não tem prêmio. Talvez orgulho.</p><div class="arcade-stats"><div><small>SCORE</small><strong id="arcadeScore">00</strong></div><div><small>TEMPO</small><strong id="arcadeTime">20</strong></div><div><small>RECORDE</small><strong id="arcadeBest">00</strong></div></div><button class="arcade-start" id="arcadeStart">▶ COMEÇAR JOGO</button><small class="arcade-message" id="arcadeMessage" aria-live="polite">PRONTA? O DESTINO DA GALÁXIA ESTÁ NAS SUAS MÃOS.</small></div>
+  <div class="arcade-stage" id="arcadeStage" aria-label="Área do jogo"><div class="arcade-sky">✦　·　✧　·　✦</div><div class="arcade-target" id="arcadeTarget" role="button" tabindex="0" aria-label="Capturar estrela" hidden>✦</div><div class="arcade-stage-note" id="arcadeStageNote">APERTE START<br>PARA JOGAR</div><span class="arcade-corner">G.EXE / 2000</span></div>
+ </div>
+ <div class="arcade-bottom"><span>✳ MADE OF PIXELS & QUESTIONABLE DECISIONS</span><span>USE O DEDO OU O MOUSE ↗</span></div>
+</div></section>
 <section class="extra-section" id="formation"><div class="section-head"><div><small>LEARNING PATH / KNOWLEDGE ARCHIVE</small><h2>MINHA <em>FORMAÇÃO</em><sup>✧</sup></h2></div><p>Conhecimento como percurso,<br>não como lista de certificados.</p></div><div class="timeline" id="educationList">
 <article class="timeline-item"><time>EM CONSTRUÇÃO</time><div><h3>Um percurso em movimento</h3><p>Este espaço vai reunir minha formação acadêmica, cursos e aprendizados. Os dados podem ser preenchidos pelo painel administrativo.</p></div></article>
 </div></section>
@@ -166,6 +199,23 @@ async function loadManagedContent(){
 $('#guestToggle').addEventListener('click',()=>{form.hidden=!form.hidden;$('#guestToggle').innerHTML=form.hidden?'deixar um recadinho <span>↗</span>':'fechar mural <span>×</span>';if(!form.hidden)$('#guestName').focus();});
 function renderNotes(){list.replaceChildren();let notes=[];try{notes=JSON.parse(localStorage.getItem('giovanna-guestbook')||'[]')}catch(e){}notes.slice(0,3).forEach(n=>{const entry=document.createElement('div');entry.className='guest-entry';const name=document.createElement('b');name.textContent=n.name;const msg=document.createElement('span');msg.textContent=n.msg;entry.append(name,msg);list.append(entry);});}
 form.addEventListener('submit',e=>{e.preventDefault();const name=$('#guestName').value.trim(),msg=$('#guestMsg').value.trim();if(!name||!msg)return;let notes=[];try{notes=JSON.parse(localStorage.getItem('giovanna-guestbook')||'[]')}catch(err){}notes.unshift({name,msg});try{localStorage.setItem('giovanna-guestbook',JSON.stringify(notes.slice(0,20)));}catch(err){}form.reset();renderNotes();form.hidden=true;$('#guestToggle').innerHTML='deixar um recadinho <span>↗</span>';});
+
+/* STAR CATCHER 2000 */
+(()=>{
+ const stage=document.getElementById('arcadeStage'),target=document.getElementById('arcadeTarget');
+ if(!stage||!target)return;
+ const scoreEl=document.getElementById('arcadeScore'),timeEl=document.getElementById('arcadeTime'),bestEl=document.getElementById('arcadeBest'),start=document.getElementById('arcadeStart'),message=document.getElementById('arcadeMessage'),note=document.getElementById('arcadeStageNote');
+ let score=0,time=20,timer=null,playing=false;
+ let best=0;try{best=Number(localStorage.getItem('giovanna-arcade-best')||0)}catch(e){}
+ bestEl.textContent=String(best).padStart(2,'0');
+ const move=()=>{const maxX=Math.max(0,stage.clientWidth-target.offsetWidth-20),maxY=Math.max(0,stage.clientHeight-target.offsetHeight-20);target.style.left=(10+Math.random()*maxX)+'px';target.style.top=(10+Math.random()*maxY)+'px'};
+ const finish=()=>{playing=false;clearInterval(timer);target.hidden=true;note.hidden=false;note.innerHTML='FIM DE JOGO<br>VOCÊ É UMA LENDA ✦';start.textContent='↻ JOGAR DE NOVO';message.textContent=score>best?'NOVO RECORDE!! A GALÁXIA AGRADECE.':'FIM! MAIS UMA RODADA? VOCÊ CONSEGUE.';if(score>best){best=score;bestEl.textContent=String(best).padStart(2,'0');try{localStorage.setItem('giovanna-arcade-best',String(best))}catch(e){}}};
+ const hit=()=>{if(!playing)return;score++;scoreEl.textContent=String(score).padStart(2,'0');move();if(score%5===0)message.textContent=['VOCÊ TEM REFLEXOS DE UM GATO.', 'ABSURDAMENTE ESTELAR.', 'A NASA PRECISA TE CONHECER.'][Math.floor(Math.random()*3)]};
+ const begin=()=>{clearInterval(timer);score=0;time=20;playing=true;scoreEl.textContent='00';timeEl.textContent='20';message.textContent='VAI VAI VAI!';note.hidden=true;target.hidden=false;start.textContent='↻ RECOMEÇAR';move();timer=setInterval(()=>{time--;timeEl.textContent=String(time).padStart(2,'0');if(time<=0)finish()},1000)};
+ target.addEventListener('click',hit);target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});
+ start.addEventListener('click',begin);
+})();
+
 loadManagedContent();
 renderNotes();
 })();
