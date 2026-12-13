@@ -88,6 +88,31 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(max-width:700px){.arcade-content{grid-template-columns:1fr;padding:18px}.arcade-intro p{max-width:100%}.arcade-stage{min-height:260px}.arcade-bottom{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.arcade-target{animation:none}}
 
+
+/* MY SOUNDTRACK.exe */
+.soundtrack-section{scroll-margin-top:35px}
+.soundtrack-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:15px;align-items:stretch}
+.soundtrack-note,.soundtrack-player{border:1px solid #ffffffd9;border-radius:16px;overflow:hidden;box-shadow:0 18px 42px #087da51b;backdrop-filter:blur(14px)}
+.soundtrack-note{position:relative;min-height:280px;padding:22px;background:radial-gradient(circle at 80% 25%,#ffffffc9,transparent 28%),linear-gradient(145deg,#e5fff7,#a8e8e9 58%,#b8dcf8);display:flex;flex-direction:column}
+.soundtrack-label,.soundtrack-player-head,.soundtrack-meta,.soundtrack-player-foot{font:8px 'DM Mono';letter-spacing:1px;color:#568d98;display:flex;justify-content:space-between;gap:10px}
+.soundtrack-label span{color:#e18db7;font-size:15px}
+.soundtrack-disc{width:104px;height:104px;margin:24px auto 19px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;background:repeating-radial-gradient(circle,#b8e9e6 0 3px,#ffffff 4px 5px,#8bcfd7 6px 7px);box-shadow:0 8px 22px #418d9633,inset 0 0 0 33px #ffffff35;position:relative}
+.soundtrack-disc:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#f6d7e8;border:3px solid white}
+.soundtrack-copy span,.soundtrack-track-kicker{font:8px 'DM Mono';letter-spacing:1px;color:#6a9a9c}
+.soundtrack-copy h3{font:700 29px 'Space Grotesk';margin:5px 0;color:#0b5267}
+.soundtrack-copy p{font-size:10px;line-height:1.7;color:#507e86;max-width:290px;margin:0}
+.soundtrack-meta{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff9c}
+.soundtrack-player{padding:17px;background:linear-gradient(145deg,#ffffffd9,#d8f3f4e8)}
+.soundtrack-player-head{padding:2px 2px 15px;border-bottom:1px solid #ffffff}
+.soundtrack-eq{color:#e18db7;letter-spacing:2px}
+.soundtrack-track{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 2px}
+.soundtrack-track h3{font:700 25px 'Space Grotesk';margin:4px 0 0;color:#0b5267}
+.soundtrack-track p{font-size:9px;color:#72999b;margin:2px 0 0}
+.soundtrack-track>a{font:8px 'DM Mono';letter-spacing:.4px;color:#498d91;border:1px solid white;border-radius:7px;padding:9px 10px;background:#ffffffa8;white-space:nowrap}
+.soundtrack-player iframe{display:block;border:0;max-width:100%}
+.soundtrack-player-foot{padding:12px 2px 0;font-size:7px}
+@media(max-width:700px){.soundtrack-layout{grid-template-columns:1fr}.soundtrack-note{min-height:245px}.soundtrack-disc{width:82px;height:82px;margin:17px auto}.soundtrack-track h3{font-size:23px}.soundtrack-track>a{font-size:7px;padding:8px}}
+
 </style>
 </head>
 <body>
@@ -95,7 +120,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <div class="wrap">
 <header class="topbar" id="top">
 <a class="brand" href="#top"><span class="brand-mark">g✳</span>giovanna<span>.exe</span></a>
-<div class="top-right"><div class="live"><i></i>ONLINE · <span id="clock">--:--</span></div><button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button><nav class="nav" id="nav"><a href="#top">início</a><a href="#moodboard">moodboard</a><a href="#desktop">explorar</a><a href="#formation">formação</a><a href="#skills">toolbox</a><a href="#social">social</a><a href="#watch">watchlist</a><a href="#arcade">arcade ✳</a><a href="#guest">guestbook ↗</a><a class="admin-shortcut" href="/admin/">admin ↗</a></nav></div>
+<div class="top-right"><div class="live"><i></i>ONLINE · <span id="clock">--:--</span></div><button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button><nav class="nav" id="nav"><a href="#top">início</a><a href="#moodboard">moodboard</a><a href="#desktop">explorar</a><a href="#formation">formação</a><a href="#skills">toolbox</a><a href="#social">social</a><a href="#soundtrack">músicas</a><a href="#watch">watchlist</a><a href="#arcade">arcade ✳</a><a href="#guest">guestbook ↗</a><a class="admin-shortcut" href="/admin/">admin ↗</a></nav></div>
 </header>
 <main>
 <section class="hero">
@@ -147,6 +172,24 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <a class="social-card" href="https://instagram.com/gi.msl" target="_blank" rel="noopener"><span class="social-icon">◎</span><span><b>Instagram</b><small>@gi.msl ↗</small></span></a>
 <a class="social-card" href="https://tiktok.com/@gi.msl" target="_blank" rel="noopener"><span class="social-icon">♫</span><span><b>TikTok</b><small>@gi.msl ↗</small></span></a>
 </div></section>
+
+<section class="extra-section soundtrack-section" id="soundtrack">
+ <div class="section-head"><div><small>PERSONAL SOUND ARCHIVE / MP3.exe</small><h2>MY <em>SOUNDTRACK</em><sup>♫</sup></h2></div><p>Artistas e músicas que<br>merecem ficar por aqui.</p></div>
+ <div class="soundtrack-layout">
+  <article class="soundtrack-note">
+   <div class="soundtrack-label">RECOMMENDATION Nº 001 <span>✳</span></div>
+   <div class="soundtrack-disc">♫</div>
+   <div class="soundtrack-copy"><span>ARTISTA EM DESTAQUE</span><h3>Stromae</h3><p>Uma seleção pessoal de sons, artistas e descobertas musicais. Começando por uma faixa que merece ser ouvida.</p></div>
+   <div class="soundtrack-meta"><span>TRACK 001</span><span>STEREO / DIGITAL</span></div>
+  </article>
+  <article class="soundtrack-player">
+   <div class="soundtrack-player-head"><span>NOW IN THE ARCHIVE</span><span class="soundtrack-eq">▂ ▅ ▃ ▇ ▄</span></div>
+   <div class="soundtrack-track"><div><span class="soundtrack-track-kicker">STROMAE · 2021</span><h3>Santé</h3><p>Single · Multitude</p></div><a href="https://open.spotify.com/track/0gLunWgLC4qSXn7gbTffZf" target="_blank" rel="noopener">ABRIR NO SPOTIFY ↗</a></div>
+   <iframe title="Ouvir Santé, de Stromae, no Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/3Mcxi78U3lCjt8DMKa6YY4?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+   <div class="soundtrack-player-foot"><span>APERTE PLAY PARA OUVIR AQUI</span><span>♫ G.EXE</span></div>
+  </article>
+ </div>
+</section>
 <section class="extra-section" id="watch"><div class="section-head"><div><small>MEDIA PLAYER / CULTURE LOG</small><h2>O QUE EU <em>ASSISTO</em><sup>▣</sup></h2></div><p>Filmes, séries, animes e universos<br>que continuam na cabeça.</p></div><div class="watch-grid" id="watchList">
 <article class="watch-card"><div class="poster dexter">DEXTER</div><div class="tag">FAVORITE SERIES</div><h3>Dexter</h3><p>Um lugar especial no meu arquivo de cultura pop.</p></article>
 <article class="watch-card"><div class="poster">ANIME.exe</div><div class="tag">ANIME / ARCHIVE</div><h3>Anime & animação</h3><p>Espaço para registrar o que estou assistindo e meus favoritos.</p></article>
